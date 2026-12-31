@@ -1,9 +1,9 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
-const fileName = readdirSync("/input")[0];
-const data = readFileSync("/input/" + fileName);
+const inputName = readdirSync("/input")[0];
+const bytes = readFileSync("/input/" + inputName);
 
-const result = data.map((byte) => {
+const swapped = bytes.map((byte) => {
   if (byte >= 65 && byte <= 90) {
     return byte + 32;
   }
@@ -13,4 +13,4 @@ const result = data.map((byte) => {
   return byte;
 });
 
-writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), result);
+writeFileSync("/output/" + inputName.replace(/\.in$/, ".out"), swapped);
